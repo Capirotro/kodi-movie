@@ -10,6 +10,11 @@ on:
       - '.github/workflows/build-kodi-repository.yml'
   workflow_dispatch:
 
+# Queue builds so two runs cannot race while writing generated ZIP files.
+concurrency:
+  group: kodi-repository-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -17,8 +22,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
