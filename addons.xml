@@ -53,7 +53,7 @@ Mega, WatchMultiQuality and ZIP-only links are not playable in Kodi; the add-on 
       <dir>
         <info compressed="false">https://capirotro.github.io/kodi-movie/addons.xml</info>
         <checksum>https://capirotro.github.io/kodi-movie/addons.xml.md5</checksum>
-        <datadir>https://capirotro.github.io/kodi-movie/zips/</datadir>
+        <datadir zip="true">https://capirotro.github.io/kodi-movie/zips/</datadir>
       </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
