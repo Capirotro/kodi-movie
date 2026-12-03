@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.carbonx"
+       name="Capirotro Kodi Repository"
+       version="1.0.0"
+       provider-name="Capirotro">
+  <requires>
+    <import addon="xbmc.addon" version="12.0.0"/>
+  </requires>
+  <extension point="xbmc.addon.repository" name="Capirotro Kodi Repository">
+    <dir>
+      <info compressed="false">https://capirotro.github.io/kodi-movie/addons.xml</info>
+      <checksum>https://capirotro.github.io/kodi-movie/addons.xml.md5</checksum>
+      <datadir>https://capirotro.github.io/kodi-movie/zips/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Capirotro Kodi add-on repository</summary>
+    <description lang="en_GB">Repository for MovieBox and RareAnimes Kodi add-ons.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
+</addon>

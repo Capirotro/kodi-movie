@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addons>
+  <addon id="plugin.video.moviebox" name="MovieBox" version="1.0.1" provider-name="community">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0" />
+      <import addon="inputstream.adaptive" version="2.6.0" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_gb">Browse and stream MovieBox movies and TV series</summary>
+      <description lang="en_gb">Search MovieBox, browse its trending and homepage rows, and play movies or TV episodes in Kodi.
+
+Streams are resolved through the MovieBox mobile API. Direct MP4 sources play natively; DASH and HLS sources are played with inputstream.adaptive, which is installed as a required dependency.</description>
+      <disclaimer lang="en_gb">This is an unofficial, community-made add-on. It is not affiliated with or endorsed by MovieBox. All content is provided by third parties; you are responsible for complying with the laws and terms of service that apply to you.</disclaimer>
+      <platform>all</platform>
+      <license>MIT</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>resources/media/fanart.jpg</fanart>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="plugin.video.rareanimes" name="Rare Toons India" version="1.0.0" provider-name="community">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_gb">Browse and stream Rare Toons India anime and cartoon episodes</summary>
+      <description lang="en_gb">Browse, search and play Hindi-dubbed anime, cartoons and movies from Rare Toons India (rareanimes.fans).
+
+The add-on reads the site's public WordPress API, groups each post's episode download links, and resolves HubCloud and PixelDrain links to direct video streams. No account or login is required.
+
+Mega, WatchMultiQuality and ZIP-only links are not playable in Kodi; the add-on tells you when a post only offers those.</description>
+      <disclaimer lang="en_gb">This is an unofficial, community-made add-on. It is not affiliated with or endorsed by Rare Toons India. All content is hosted by third parties. You are responsible for complying with the laws and terms of service that apply to you.</disclaimer>
+      <platform>all</platform>
+      <license>MIT</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>resources/media/fanart.jpg</fanart>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="repository.carbonx" name="Capirotro Kodi Repository" version="1.0.0" provider-name="Capirotro">
+    <requires>
+      <import addon="xbmc.addon" version="12.0.0" />
+    </requires>
+    <extension point="xbmc.addon.repository" name="Capirotro Kodi Repository">
+      <dir>
+        <info compressed="false">https://capirotro.github.io/kodi-movie/addons.xml</info>
+        <checksum>https://capirotro.github.io/kodi-movie/addons.xml.md5</checksum>
+        <datadir>https://capirotro.github.io/kodi-movie/zips/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Capirotro Kodi add-on repository</summary>
+      <description lang="en_GB">Repository for MovieBox and RareAnimes Kodi add-ons.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+    </extension>
+  </addon>
+</addons>

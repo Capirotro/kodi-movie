@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.moviebox" name="MovieBox" version="1.0.1" provider-name="community">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="inputstream.adaptive" version="2.6.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_gb">Browse and stream MovieBox movies and TV series</summary>
+        <description lang="en_gb">Search MovieBox, browse its trending and homepage rows, and play movies or TV episodes in Kodi.
+
+Streams are resolved through the MovieBox mobile API. Direct MP4 sources play natively; DASH and HLS sources are played with inputstream.adaptive, which is installed as a required dependency.</description>
+        <disclaimer lang="en_gb">This is an unofficial, community-made add-on. It is not affiliated with or endorsed by MovieBox. All content is provided by third parties; you are responsible for complying with the laws and terms of service that apply to you.</disclaimer>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>resources/media/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
