@@ -7,7 +7,7 @@ import re
 import shutil
 import sys
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,10 +37,10 @@ def addon_manifest_from_zip(archive_path: Path) -> tuple[ET.Element, str]:
         version = root.attrib.get("version", "")
         if not addon_id or not version:
             raise ValueError(f"{archive_path.name}: addon.xml needs id and version")
-        if manifest_path != "addon.xml" and manifest_path.split("/", 1)[0] != addon_id:
+        if manifest_path != "addon.xml" and manifest_path.split("/")[0] != addon_id:
             raise ValueError(
                 f"{archive_path.name}: ZIP root folder must be '{addon_id}/', "
-                f"found '{manifest_path.split('/', 1)[0]}/'"
+                f"found '{manifest_path.split('/')[0]}/'"
             )
         expected = f"{addon_id}-{version}.zip"
         if archive_path.name != expected:
@@ -70,25 +70,33 @@ def main() -> int:
         addon_id = addon_root.attrib["id"]
         version = addon_root.attrib["version"]
 
-        # Keep the original installable ZIP in Kodi's expected directory layout.
         addon_dir = OUTPUT_DIR / addon_id
         addon_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(archive_path, addon_dir / archive_path.name)
 
-        # Kodi also expects the current addon manifest (and optional assets) beside ZIPs.
         with zipfile.ZipFile(archive_path) as archive:
             root_prefix = "" if manifest_path == "addon.xml" else manifest_path.rsplit("/", 1)[0] + "/"
             (addon_dir / "addon.xml").write_bytes(archive.read(manifest_path))
-            for asset in ("icon.png", "fanart.jpg"):
-                candidate = root_prefix + asset
-                if candidate in archive.namelist():
-                    (addon_dir / asset).write_bytes(archive.read(candidate))
+
+            # Copy declared repository artwork using paths from addon.xml.
+            assets = addon_root.find(".//assets")
+            if assets is not None:
+                for asset in assets:
+                    if not asset.text or not asset.text.strip():
+                        continue
+                    relative = PurePosixPath(asset.text.strip())
+                    if relative.is_absolute() or ".." in relative.parts:
+                        raise ValueError(f"{addon_id}: unsafe asset path {relative}")
+                    source_name = root_prefix + relative.as_posix()
+                    if source_name in archive.namelist():
+                        target = addon_dir.joinpath(*relative.parts)
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(archive.read(source_name))
 
         key = version_key(version)
         if addon_id not in latest or key > latest[addon_id][0]:
             latest[addon_id] = (key, addon_root)
 
-    # Include the repository installer itself in the catalogue.
     repo_dir = OUTPUT_DIR / REPO_ID
     repo_dir.mkdir(parents=True, exist_ok=True)
     repo_manifest_bytes = REPO_MANIFEST.read_bytes()
